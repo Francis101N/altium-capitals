@@ -85,21 +85,21 @@ if ($stmt_update->execute()) {
   $mail = new PHPMailer();
   try {
     $mail->isSMTP();
-    $mail->Host       = 'mail.techbyfrancis.com';
+    $mail->Host       = 'mail.mapleafcapital.com';
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'admin@techbyfrancis.com';
-    $mail->Password   = 'Francis1972##';
+    $mail->Username   = 'notification@mapleafcapital.com';
+    $mail->Password   = 'MAPLEAFcapital2026@@$$';
     $mail->SMTPSecure = 'ssl';
     $mail->Port       = 465;
 
-    $mail->setFrom('admin@techbyfrancis.com', 'Mapleaf Capital');
+    $mail->setFrom('notification@mapleafcapital.com', 'Mapleaf Capital');
     $mail->addAddress($email, $user['firstname']);
 
     $mail->isHTML(true);
     $mail->Subject = "Transaction Alert: " . ucfirst($action) . " of $" . number_format($amount, 2) . " - Mapleaf Capital";
 
     // Direct Web URL Header Logo (Avoids local file path errors)
-    $logoHeader = "<img src='https://altiumcapitals.com/images/edited.png' alt='Mapleaf Capital Logo' style='width: 130px; display: block; margin: 0 auto;'>";
+    $logoHeader = "<img src='https://Mapleaf Capitalcapitals.com/images/edited.png' alt='Mapleaf Capital Logo' style='width: 130px; display: block; margin: 0 auto;'>";
 
     $formattedAmount     = number_format($amount, 2);
     $formattedNewBalance = number_format($newBalance, 2);

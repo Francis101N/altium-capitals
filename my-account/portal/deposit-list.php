@@ -30,33 +30,125 @@ try {
   $userRow = [];
 }
 
-// 3. Fetch Approved "Starter Plan" Deposits
-$stmtStarter = $conn->prepare("SELECT id, amount, profit, created_at FROM deposit WHERE username = ? AND package = 'Starter Plan' AND status = 'Approved' ORDER BY created_at DESC");
-$stmtStarter->bind_param("s", $username);
-$stmtStarter->execute();
-$resultStarter = $stmtStarter->get_result();
+$planDefaults = [
+  'Starter Plan' => ['rate' => 0.020, 'days' => 6,  'badge' => 'bg-primary'],
+  'Growth Plan'  => ['rate' => 0.035, 'days' => 12, 'badge' => 'bg-primary'],
+  'Premium Plan' => ['rate' => 0.050, 'days' => 20, 'badge' => 'bg-dark'],
+];
 
-// 4. Fetch Approved "Growth Plan" Deposits
-$stmtGrowth = $conn->prepare("SELECT id, amount, profit, created_at FROM deposit WHERE username = ? AND package = 'Growth Plan' AND status = 'Approved' ORDER BY created_at DESC");
-$stmtGrowth->bind_param("s", $username);
-$stmtGrowth->execute();
-$resultGrowth = $stmtGrowth->get_result();
+function fetchApprovedTierDeposits(mysqli $conn, string $username, string $package): array
+{
+  $sql = "
+    SELECT
+      id,
+      package,
+      amount,
+      profit,
+      daily_rate,
+      duration_days,
+      days_paid,
+      total_profit_paid,
+      last_profit_at,
+      created_at
+    FROM deposit
+    WHERE username = ?
+      AND package = ?
+      AND status = 'Approved'
+    ORDER BY created_at DESC
+  ";
+  $stmt = $conn->prepare($sql);
+  $stmt->bind_param("ss", $username, $package);
+  $stmt->execute();
+  $res = $stmt->get_result();
 
-// 5. Fetch Approved "Premium Plan" Deposits
-$stmtPremium = $conn->prepare("SELECT id, amount, profit, created_at FROM deposit WHERE username = ? AND package = 'Premium Plan' AND status = 'Approved' ORDER BY created_at DESC");
-$stmtPremium->bind_param("s", $username);
-$stmtPremium->execute();
-$resultPremium = $stmtPremium->get_result();
+  $rows = [];
+  while ($r = $res->fetch_assoc()) {
+    $rows[] = $r;
+  }
+  $stmt->close();
+  return $rows;
+}
 
-// 6. Calculate Total Active Deposits across all tiers for the summary box
+$starterDeposits = fetchApprovedTierDeposits($conn, $username, 'Starter Plan');
+$growthDeposits  = fetchApprovedTierDeposits($conn, $username, 'Growth Plan');
+$premiumDeposits = fetchApprovedTierDeposits($conn, $username, 'Premium Plan');
+
+// Total active deposits & total profit received across approved deposits
 $total_deposit = 0.00;
-$calcStmt = $conn->prepare("SELECT SUM(amount) AS total FROM deposit WHERE username = ? AND status = 'Approved'");
+$total_profit_received = 0.00;
+$calcStmt = $conn->prepare("
+  SELECT
+    SUM(amount) AS total_deposit,
+    SUM(COALESCE(total_profit_paid, 0)) AS total_profit_received
+  FROM deposit
+  WHERE username = ? AND status = 'Approved'
+");
 if ($calcStmt) {
   $calcStmt->bind_param("s", $username);
   $calcStmt->execute();
   $calcRes = $calcStmt->get_result();
   if ($calcRow = $calcRes->fetch_assoc()) {
-    $total_deposit = floatval($calcRow['total'] ?? 0);
+    $total_deposit         = floatval($calcRow['total_deposit'] ?? 0);
+    $total_profit_received = floatval($calcRow['total_profit_received'] ?? 0);
+  }
+  $calcStmt->close();
+}
+
+function renderDepositTierRows(array $rows, string $packageName, string $badgeClass, array $defaults): void
+{
+  if (empty($rows)) {
+    echo '<tr>
+      <td colspan="6" class="py-4 text-muted">
+        <i class="bx bx-info-circle me-1"></i> No approved deposits under the ' . htmlspecialchars($packageName, ENT_QUOTES, 'UTF-8') . ' yet.
+      </td>
+    </tr>';
+    return;
+  }
+
+  foreach ($rows as $rowItem) {
+    $amount    = (float)($rowItem['amount'] ?? 0);
+    $rate      = (float)($rowItem['daily_rate'] ?? 0);
+    $duration  = (int)($rowItem['duration_days'] ?? 0);
+    $daysPaid  = (int)($rowItem['days_paid'] ?? 0);
+    $paidTotal = (float)($rowItem['total_profit_paid'] ?? 0);
+
+    if ($rate <= 0) {
+      $rate = $defaults['rate'];
+    }
+    if ($duration <= 0) {
+      $duration = $defaults['days'];
+    }
+
+    $dailyProfit = (float)($rowItem['profit'] ?? 0) > 0
+      ? (float)$rowItem['profit']
+      : round($amount * $rate, 2);
+
+    $pct         = $duration > 0 ? min(100, (int)round(($daysPaid / $duration) * 100)) : 0;
+    $isCompleted = ($duration > 0 && $daysPaid >= $duration);
+    $barClass    = $isCompleted ? 'bg-info' : 'bg-success';
+
+    echo '<tr>
+      <td><span class="badge ' . $badgeClass . ' fw-bold px-3 py-1.5 rounded-pill">' . htmlspecialchars($packageName, ENT_QUOTES, 'UTF-8') . '</span></td>
+      <td class="fw-bold text-dark">$' . number_format($amount, 2) . '</td>
+      <td>
+        <div class="fw-bold text-primary">' . number_format($rate * 100, 1) . '% / day</div>
+        <small class="text-muted">$' . number_format($dailyProfit, 2) . ' est. / day</small>
+      </td>
+      <td style="min-width: 180px;">
+        <div class="d-flex justify-content-between small mb-1">
+          <span class="fw-semibold">' . $daysPaid . ' / ' . $duration . ' days</span>
+          <span class="badge ' . ($isCompleted ? 'bg-info-subtle text-info' : 'bg-success-subtle text-success') . '">' . ($isCompleted ? 'Completed' : $pct . '%') . '</span>
+        </div>
+        <div class="progress" style="height: 7px;">
+          <div class="progress-bar ' . $barClass . '" role="progressbar" style="width: ' . $pct . '%;" aria-valuenow="' . $pct . '" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>';
+    if (!empty($rowItem['last_profit_at'])) {
+      echo '<small class="text-muted d-block mt-1">Last payout: ' . htmlspecialchars(date('M d, Y H:i', strtotime($rowItem['last_profit_at'])), ENT_QUOTES, 'UTF-8') . '</small>';
+    }
+    echo '</td>
+      <td class="fw-bold text-success">$' . number_format($paidTotal, 2) . '</td>
+      <td class="text-muted small">' . htmlspecialchars(date('M d, Y', strtotime($rowItem['created_at'])), ENT_QUOTES, 'UTF-8') . '</td>
+    </tr>';
   }
 }
 ?>
@@ -77,15 +169,12 @@ if ($calcStmt) {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./img/trust-icon.png" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
 
-  <!-- Icons -->
   <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
   <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
   <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
@@ -93,7 +182,6 @@ if ($calcStmt) {
   <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- Helpers -->
   <script src="../assets/vendor/js/helpers.js"></script>
   <script src="../assets/js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -111,11 +199,9 @@ if ($calcStmt) {
 </style>
 
 <body>
-  <!-- Layout wrapper -->
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
 
-      <!-- Menu -->
       <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
         <div class="app-brand demo">
           <a href="index.html" class="app-brand-link">
@@ -192,11 +278,8 @@ if ($calcStmt) {
           </li>
         </ul>
       </aside>
-      <!-- / Menu -->
 
-      <!-- Layout container -->
       <div class="layout-page">
-        <!-- Navbar -->
         <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
           <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
             <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
@@ -206,7 +289,6 @@ if ($calcStmt) {
 
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
             <ul class="navbar-nav flex-row align-items-center ms-auto">
-              <!-- User Dropdown -->
               <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                   <div class="avatar avatar-online">
@@ -260,21 +342,24 @@ if ($calcStmt) {
             </ul>
           </div>
         </nav>
-        <!-- / Navbar -->
 
-        <!-- Content wrapper -->
         <div class="content-wrapper">
           <div class="container-xxl flex-grow-1 container-p-y py-4">
 
-            <!-- Header Title & Total Balance Summary Box -->
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom gap-3">
               <div>
                 <h2 class="fw-bold text-dark mb-1">Your Active Deposits</h2>
-                <p class="text-muted small mb-0">Overview of your active portfolio allocations across investment tiers.</p>
+                <p class="text-muted small mb-0">Overview of your active portfolio allocations and 24-hour accrual progress.</p>
               </div>
-              <div class="mt-3 mt-md-0 px-4 py-2 bg-primary-subtle border border-primary-subtle rounded-3 text-center">
-                <span class="d-block text-uppercase text-primary font-mono fw-bold" style="font-size: 0.75rem;">Total Active Deposits</span>
-                <span class="fs-4 fw-extrabold text-primary">$<?php echo number_format($total_deposit, 2); ?></span>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="px-4 py-2 bg-primary-subtle border border-primary-subtle rounded-3 text-center">
+                  <span class="d-block text-uppercase text-primary font-mono fw-bold" style="font-size: 0.75rem;">Total Active Deposits</span>
+                  <span class="fs-4 fw-extrabold text-primary">$<?php echo number_format($total_deposit, 2); ?></span>
+                </div>
+                <div class="px-4 py-2 bg-success-subtle border border-success-subtle rounded-3 text-center">
+                  <span class="d-block text-uppercase text-success font-mono fw-bold" style="font-size: 0.75rem;">Total Profit Received</span>
+                  <span class="fs-4 fw-extrabold text-success">$<?php echo number_format($total_profit_received, 2); ?></span>
+                </div>
               </div>
             </div>
 
@@ -287,7 +372,7 @@ if ($calcStmt) {
                   </div>
                   <h5 class="mb-0 fw-bold text-dark">Starter Plan</h5>
                 </div>
-                <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1.5 rounded-pill">2.0% Daily</span>
+                <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-1.5 rounded-pill">2.0% Daily &middot; 6 Days</span>
               </div>
 
               <div class="card-body p-0">
@@ -297,27 +382,14 @@ if ($calcStmt) {
                       <tr>
                         <th class="py-3">Plan Package</th>
                         <th class="py-3">Amount Deposited ($)</th>
-                        <th class="py-3">Expected Profit ($)</th>
+                        <th class="py-3">Daily Rate</th>
+                        <th class="py-3">Cycle Progress</th>
+                        <th class="py-3">Total Profit Paid ($)</th>
                         <th class="py-3">Date Created</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <?php if (isset($resultStarter) && $resultStarter->num_rows > 0): ?>
-                        <?php while ($rowItem = $resultStarter->fetch_assoc()): ?>
-                          <tr>
-                            <td><span class="badge bg-primary fw-bold px-3 py-1.5 rounded-pill">Starter Plan</span></td>
-                            <td class="fw-bold text-dark">$<?php echo number_format($rowItem['amount'], 2); ?></td>
-                            <td class="fw-bold text-success">$<?php echo number_format($rowItem['profit'], 2); ?></td>
-                            <td class="text-muted small"><?php echo date('M d, Y', strtotime($rowItem['created_at'])); ?></td>
-                          </tr>
-                        <?php endwhile; ?>
-                      <?php else: ?>
-                        <tr>
-                          <td colspan="4" class="py-4 text-muted">
-                            <i class="bx bx-info-circle me-1"></i> No approved deposits under the Starter Plan yet.
-                          </td>
-                        </tr>
-                      <?php endif; ?>
+                      <?php renderDepositTierRows($starterDeposits, 'Starter Plan', 'bg-primary', $planDefaults['Starter Plan']); ?>
                     </tbody>
                   </table>
                 </div>
@@ -333,7 +405,7 @@ if ($calcStmt) {
                   </div>
                   <h5 class="mb-0 fw-bold text-white">Growth Plan</h5>
                 </div>
-                <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 rounded-pill">3.5% Daily</span>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 rounded-pill">3.5% Daily &middot; 12 Days</span>
               </div>
 
               <div class="card-body p-0">
@@ -343,27 +415,14 @@ if ($calcStmt) {
                       <tr>
                         <th class="py-3">Plan Package</th>
                         <th class="py-3">Amount Deposited ($)</th>
-                        <th class="py-3">Expected Profit ($)</th>
+                        <th class="py-3">Daily Rate</th>
+                        <th class="py-3">Cycle Progress</th>
+                        <th class="py-3">Total Profit Paid ($)</th>
                         <th class="py-3">Date Created</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <?php if (isset($resultGrowth) && $resultGrowth->num_rows > 0): ?>
-                        <?php while ($rowItem = $resultGrowth->fetch_assoc()): ?>
-                          <tr>
-                            <td><span class="badge bg-primary fw-bold px-3 py-1.5 rounded-pill">Growth Plan</span></td>
-                            <td class="fw-bold text-dark">$<?php echo number_format($rowItem['amount'], 2); ?></td>
-                            <td class="fw-bold text-success">$<?php echo number_format($rowItem['profit'], 2); ?></td>
-                            <td class="text-muted small"><?php echo date('M d, Y', strtotime($rowItem['created_at'])); ?></td>
-                          </tr>
-                        <?php endwhile; ?>
-                      <?php else: ?>
-                        <tr>
-                          <td colspan="4" class="py-4 text-muted">
-                            <i class="bx bx-info-circle me-1"></i> No approved deposits under the Growth Plan yet.
-                          </td>
-                        </tr>
-                      <?php endif; ?>
+                      <?php renderDepositTierRows($growthDeposits, 'Growth Plan', 'bg-primary', $planDefaults['Growth Plan']); ?>
                     </tbody>
                   </table>
                 </div>
@@ -379,7 +438,7 @@ if ($calcStmt) {
                   </div>
                   <h5 class="mb-0 fw-bold text-white">Premium Plan</h5>
                 </div>
-                <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 rounded-pill">5.0% Daily</span>
+                <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 rounded-pill">5.0% Daily &middot; 20 Days</span>
               </div>
 
               <div class="card-body p-0">
@@ -389,27 +448,14 @@ if ($calcStmt) {
                       <tr>
                         <th class="py-3">Plan Package</th>
                         <th class="py-3">Amount Deposited ($)</th>
-                        <th class="py-3">Expected Profit ($)</th>
+                        <th class="py-3">Daily Rate</th>
+                        <th class="py-3">Cycle Progress</th>
+                        <th class="py-3">Total Profit Paid ($)</th>
                         <th class="py-3">Date Created</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <?php if (isset($resultPremium) && $resultPremium->num_rows > 0): ?>
-                        <?php while ($rowItem = $resultPremium->fetch_assoc()): ?>
-                          <tr>
-                            <td><span class="badge bg-dark fw-bold px-3 py-1.5 rounded-pill">Premium Plan</span></td>
-                            <td class="fw-bold text-dark">$<?php echo number_format($rowItem['amount'], 2); ?></td>
-                            <td class="fw-bold text-success">$<?php echo number_format($rowItem['profit'], 2); ?></td>
-                            <td class="text-muted small"><?php echo date('M d, Y', strtotime($rowItem['created_at'])); ?></td>
-                          </tr>
-                        <?php endwhile; ?>
-                      <?php else: ?>
-                        <tr>
-                          <td colspan="4" class="py-4 text-muted">
-                            <i class="bx bx-info-circle me-1"></i> No approved deposits under the Premium Plan yet.
-                          </td>
-                        </tr>
-                      <?php endif; ?>
+                      <?php renderDepositTierRows($premiumDeposits, 'Premium Plan', 'bg-dark', $planDefaults['Premium Plan']); ?>
                     </tbody>
                   </table>
                 </div>
@@ -418,7 +464,6 @@ if ($calcStmt) {
 
           </div>
 
-          <!-- Footer -->
           <footer class="content-footer footer bg-footer-theme py-3 mt-4">
             <div class="container-xxl d-flex justify-content-center text-center">
               <div>
@@ -428,21 +473,15 @@ if ($calcStmt) {
               </div>
             </div>
           </footer>
-          <!-- / Footer -->
 
           <div class="content-backdrop fade"></div>
         </div>
-        <!-- Content wrapper -->
       </div>
-      <!-- / Layout page -->
     </div>
 
-    <!-- Overlay -->
     <div class="layout-overlay layout-menu-toggle"></div>
   </div>
-  <!-- / Layout wrapper -->
 
-  <!-- Core JS -->
   <script src="../assets/vendor/libs/jquery/jquery.js"></script>
   <script src="../assets/vendor/libs/popper/popper.js"></script>
   <script src="../assets/vendor/js/bootstrap.js"></script>

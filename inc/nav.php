@@ -5,7 +5,7 @@
         <!-- Logo & Language Selector -->
         <div class="flex items-center justify-between gap-3 sm:gap-5 w-full lg:w-auto min-w-0">
 
-            <a href="index.php"
+            <a href="index"
                 class="flex items-center flex-shrink-0"
                 aria-label="Mapleaf Capital Home">
                 <img

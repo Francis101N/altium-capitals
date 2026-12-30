@@ -69,7 +69,7 @@ $email = "support@mapleafcapitals.com";
 
 <body class="text-white font-sans antialiased m-0 p-0">
 
-    <!-- Top Utility Bar -->
+   <!-- Top Utility Bar -->
     <div class="relative z-[60] bg-[#3b82f6] text-white border-b border-blue-400/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
 
@@ -225,42 +225,42 @@ $email = "support@mapleafcapitals.com";
                 <ul class="flex flex-col gap-1 pt-3 text-xs font-bold tracking-wide">
 
                     <li>
-                        <a href="../index"
+                        <a href="index"
                             class="mobile-menu-link block py-3 px-4 rounded-lg hover:bg-blue-600/70 transition">
                             HOME
                         </a>
                     </li>
 
                     <li>
-                        <a href="../about"
+                        <a href="about"
                             class="mobile-menu-link block py-3 px-4 rounded-lg hover:bg-blue-600/70 transition">
                             ABOUT US
                         </a>
                     </li>
 
                     <li>
-                        <a href="../partnership"
+                        <a href="partnership"
                             class="mobile-menu-link block py-3 px-4 rounded-lg hover:bg-blue-600/70 transition">
                             PARTNERSHIP
                         </a>
                     </li>
 
                     <li>
-                        <a href="../services/real-estate"
+                        <a href="services/real-estate"
                             class="mobile-menu-link block py-3 px-4 rounded-lg hover:bg-blue-600/70 transition">
                             REAL ESTATE
                         </a>
                     </li>
 
                     <li>
-                        <a href="../contact"
+                        <a href="contact"
                             class="mobile-menu-link block py-3 px-4 rounded-lg hover:bg-blue-600/70 transition">
                             CONTACT
                         </a>
                     </li>
 
                     <li class="pt-2">
-                        <a href="../signin"
+                        <a href="signin"
                             class="mobile-menu-link flex items-center justify-center py-3 px-4 rounded-lg bg-white text-[#2563eb] font-extrabold hover:bg-blue-50 transition shadow-sm">
                             ACCOUNT
                         </a>
@@ -364,7 +364,7 @@ $email = "support@mapleafcapitals.com";
             }
         })();
     </script>
-
+    
     <!-- Floating Chat Widgets -->
     <?php include 'inc/floating-whatsapp.php'; ?>
 

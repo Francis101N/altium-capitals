@@ -48,14 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Step 5: Send executive HTML admin email notification
             $mail = new PHPMailer();
             $mail->isSMTP();
-            $mail->Host       = 'mail.techbyfrancis.com';
+            $mail->Host       = 'mail.mapleafcapital.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'admin@techbyfrancis.com';
-            $mail->Password   = 'Francis1972##';
+            $mail->Username   = 'notification@mapleafcapital.com';
+            $mail->Password   = 'MAPLEAFcapital2026@@$$';
             $mail->SMTPSecure = 'ssl';
             $mail->Port       = 465;
 
-            $mail->setFrom('admin@techbyfrancis.com', 'Mapleaf Capital');
+            $mail->setFrom('notification@mapleafcapital.com', 'Mapleaf Capital');
             $mail->addAddress('francisnwankwo1972@gmail.com', 'Admin');
             $mail->isHTML(true);
             $mail->Subject = "New Withdrawal Request [#{$reference}] - Mapleaf Capital";

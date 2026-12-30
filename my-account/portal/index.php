@@ -323,7 +323,7 @@ if ($result_) {
 
                 <!-- Subtext Intro -->
                 <p class="fs-6 mb-4 text-white-50" style="color: #f1f5f9 !important;">
-                  Get familiar with Mapleaf Capitalholdingcapital.com, here are some ways to get started.
+                  Get familiar with Mapleaf Capital, here are some ways to get started.
                 </p>
 
                 <!-- Bullet List -->

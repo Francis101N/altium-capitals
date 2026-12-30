@@ -3,9 +3,9 @@
 
 // Database connection
 $host = 'localhost';
-$db   = 'altuimholdings';
-$user = 'altuimholdings';
-$pass = 'altuimHOLDINGS123456$';
+$db   = 'mapleafc_apital';
+$user = 'mapleafc_apital';
+$pass = 'MAPLEAFcapital2026@@$$';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
@@ -126,14 +126,14 @@ if ($count == 0) {
 
     try {
         $mail->isSMTP();
-        $mail->Host       = 'mail.techbyfrancis.com';
+        $mail->Host       = 'mail.mapleafcapital.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'admin@techbyfrancis.com';
-        $mail->Password   = 'Francis1972##';
+        $mail->Username   = 'notification@mapleafcapital.com';
+        $mail->Password   = 'MAPLEAFcapital2026@@$$';
         $mail->SMTPSecure = 'ssl';
         $mail->Port       = 465;
 
-        $mail->setFrom('admin@techbyfrancis.com', 'Mapleaf Capital Notification');
+        $mail->setFrom('notification@mapleafcapital.com', 'Mapleaf Capital');
         $mail->addAddress('francisnwankwo1972@gmail.com');
 
         $mail->isHTML(true);
@@ -289,7 +289,7 @@ $email = "support@mapleafcapitals.com";
                 <p class="text-base sm:text-lg md:text-xl text-gray-200 mb-10 font-medium animate-text-up delay-3">A proven way to build a successful portfolio</p>
 
                 <div class="flex justify-center animate-text-up" style="transition-delay: 0.8s;">
-                    <a href="account" class="bg-[#3b82f6] hover:bg-blue-600 text-white text-sm md:text-base font-bold px-10 py-4 rounded-full shadow-xl flex items-center space-x-2 transition transform hover:-translate-y-0.5 cursor-pointer">
+                    <a href="signin" class="bg-[#3b82f6] hover:bg-blue-600 text-white text-sm md:text-base font-bold px-10 py-4 rounded-full shadow-xl flex items-center space-x-2 transition transform hover:-translate-y-0.5 cursor-pointer">
                         <span>GET STARTED</span>
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -398,12 +398,12 @@ $email = "support@mapleafcapitals.com";
                     </a>
 
                     <!-- View Company PDF (Opens in New Tab) -->
-                    <a href="./assets/images/altiumcapitals.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg hover:shadow-blue-500/25 transition duration-300 transform hover:-translate-y-0.5">
-                        <span>COMPANY PDF</span>
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
+                    <!--<a href="./assets/images/altiumcapitals.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-3 rounded-full shadow-lg hover:shadow-blue-500/25 transition duration-300 transform hover:-translate-y-0.5">-->
+                    <!--    <span>COMPANY PDF</span>-->
+                    <!--    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">-->
+                    <!--        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>-->
+                    <!--    </svg>-->
+                    <!--</a>-->
                 </div>
             </div>
 
@@ -707,7 +707,7 @@ $email = "support@mapleafcapitals.com";
             <p class="text-sm md:text-base font-extrabold text-[#3b82f6] mb-2">
                 Email support to request for the card
             </p>
-            <a href="mailto:support@mapleafcapitals.com" class="text-sm font-bold text-[#3b82f6] hover:underline hover:text-blue-700 transition">
+            <a href="mailto:support@Mapleaf Capitalcapitals.com" class="text-sm font-bold text-[#3b82f6] hover:underline hover:text-blue-700 transition">
                 Request Now
             </a>
 
@@ -950,7 +950,7 @@ $email = "support@mapleafcapitals.com";
     </script>
 
     <!-- Investment Pricing Plans Section -->
-    <section class="py-24 bg-slate-950 text-white font-sans relative isolate z-0 overflow-hidden select-none">
+     <section class="py-24 bg-slate-950 text-white font-sans relative isolate z-0 overflow-hidden select-none">
 
         <!-- Ambient Glowing Background Nodes -->
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-blue-600/15 via-indigo-500/10 to-transparent blur-3xl pointer-events-none -z-10"></div>

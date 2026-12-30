@@ -399,7 +399,7 @@ try {
         );
 
         // Admin notification.
-        $adminEmail = 'francisnwankwo1972@gmail.com';
+        $adminEmail = 'mapleaf231@gmail.com';
         $safeFullName = htmlspecialchars($lname . ' ' . $fname . ' ' . $mname, ENT_QUOTES, 'UTF-8');
         $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
         $safePhone = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');

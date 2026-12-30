@@ -6,10 +6,10 @@ ini_set('display_errors', 1);
 date_default_timezone_set('America/New_York');
 
 
-$mysqlUserName      = "altuimholdings";
-$mysqlPassword      = "altuimHOLDINGS123456$";
+$mysqlUserName      = "mapleafc_apital";
+$mysqlPassword      = "MAPLEAFcapital2026@@$$";
 $mysqlHostName      = "localhost";
-$DbName             = "altuimholdings";
+$DbName             = "mapleafc_apital";
 $backup_name        = "mybackup.sql";
 $tables             = "registration";
 
@@ -35,9 +35,9 @@ $tab_login = 'login';
 
 $tab_error = 'error';
 
-$organisation = 'sovereignnexarcapital Savings';
+$organisation = 'Mapleaf Capital';
 
-$org = 'sovereignnexarcapital';
+$org = 'Mapleaf Capital';
 
 $contact_email = 'support@mapleafcapital.com';
 
@@ -51,6 +51,6 @@ $official_website = 'www.example.com';
 $imgpath = 'http://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['REQUEST_URI']) . '/';
 
 
-$contact_phone = '+1(650) 620-0568';
+$contact_phone = '+1 (321) 395‑9088';
 
-$contact_name = 'Alexander Maclerren';
+$contact_name = 'Harry Taylor';

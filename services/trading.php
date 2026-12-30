@@ -364,7 +364,7 @@ $email = "support@mapleafcapitals.com";
             }
         })();
     </script>
-    
+
     <!-- Floating Chat Widgets -->
     <?php include 'inc/floating-whatsapp.php'; ?>
 

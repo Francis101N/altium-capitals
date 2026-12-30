@@ -2,9 +2,9 @@
 <?php
 
 return [
-    'host'       => 'mail.techbyfrancis.com',
-    'username'   => 'admin@techbyfrancis.com',
-    'password'   => 'Francis1972##',
+    'host'       => 'mail.mapleafcapital.com',
+    'username'   => 'notification@mapleafcapital.com',
+    'password'   => 'MAPLEAFcapital2026@@$$',
     'port'       => 465,
     'encryption' => 'ssl',
 ];

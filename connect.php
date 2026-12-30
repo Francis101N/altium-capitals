@@ -6,10 +6,10 @@ ini_set('display_errors', 1);
 date_default_timezone_set('America/New_York');
 
 
-$mysqlUserName      = "altuimholdings";
-$mysqlPassword      = "altuimHOLDINGS123456$";
+$mysqlUserName      = "mapleafc_apital";
+$mysqlPassword      = "MAPLEAFcapital2026@@$$";
 $mysqlHostName      = "localhost";
-$DbName             = "altuimholdings";
+$DbName             = "mapleafc_apital";
 $backup_name        = "mybackup.sql";
 
 
@@ -35,7 +35,7 @@ $tab_login = 'login';
 
 $tab_error = 'error';
 
-$organisation = 'Mapleaf Capital Savings';
+$organisation = 'Mapleaf Capital';
 
 $org = 'Mapleaf Capital';
 

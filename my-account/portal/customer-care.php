@@ -366,39 +366,40 @@ $row = mysqli_fetch_array($res);
                   </div>
                 </div>
 
-                <!-- WhatsApp Contact Button -->
-                <a href="https://wa.me/13213959088"
-                  class="btn btn-success btn-lg w-100 fw-bold rounded-pill shadow-sm hover-shadow d-flex align-items-center justify-content-center py-3"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="background-color: #25d366; border: none; color: #fff;">
-                  <i class="bi bi-whatsapp me-2 fs-5"></i>
-                  Message on WhatsApp
-                </a>
+        
+               <!-- WhatsApp Contact Button -->
+<a href="https://wa.me/13213959088"
+   class="btn btn-success btn-lg w-100 fw-bold rounded-pill shadow-sm hover-shadow d-flex align-items-center justify-content-center py-3"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="background-color: #25d366; border: none; color: #fff;">
+    <i class="bi bi-whatsapp me-2 fs-5"></i>
+    Message on WhatsApp
+</a>
+
               </div>
             </div>
           </div>
         </div>
+
+        <footer class="content-footer footer bg-footer-theme">
+          <div class="container-xxl py-2 d-flex justify-content-center text-center">
+            <div>
+              &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              , <strong>Mapleaf Capital.</strong>
+            </div>
+          </div><br>
+        </footer>
+        <!-- / Footer -->
+
+        <div class="content-backdrop fade"></div>
       </div>
-
-      <footer class="content-footer footer bg-footer-theme">
-        <div class="container-xxl py-2 d-flex justify-content-center text-center">
-          <div>
-            &copy;
-            <script>
-              document.write(new Date().getFullYear());
-            </script>
-            , <strong>Mapleaf Capital.</strong>
-          </div>
-        </div><br>
-      </footer>
-      <!-- / Footer -->
-
-      <div class="content-backdrop fade"></div>
+      <!-- Content wrapper -->
     </div>
-    <!-- Content wrapper -->
-  </div>
-  <!-- / Layout page -->
+    <!-- / Layout page -->
   </div>
 
   <!-- Overlay -->
