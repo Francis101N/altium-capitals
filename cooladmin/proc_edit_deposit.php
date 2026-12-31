@@ -205,14 +205,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Send email notification (after DB commit so failed SMTP doesn't roll back approval)
     $mail = new PHPMailer();
     $mail->isSMTP();
-    $mail->Host       = 'mail.mapleafcapital.com';
+    $mail->Host       = 'mail.';
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'notification@mapleafcapital.com';
-    $mail->Password   = 'MAPLEAFcapital2026@@$$';
+    $mail->Username   = 'notification@';
+    $mail->Password   = 'MAPLEAF';
     $mail->SMTPSecure = 'ssl';
     $mail->Port       = 465;
 
-    $mail->setFrom('notification@mapleafcapital.com', 'Mapleaf Capital');
+    $mail->setFrom('notification@', 'Mapleaf Capital');
     $mail->addAddress($email, $username);
     $mail->isHTML(true);
 

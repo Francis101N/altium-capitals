@@ -25,14 +25,14 @@ function sendDailyProfitEmail(array $item): bool
 
     try {
         $mail->isSMTP();
-        $mail->Host       = 'mail.mapleafcapital.com';
+        $mail->Host       = 'mail.';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'notification@mapleafcapital.com';
-        $mail->Password   = 'MAPLEAFcapital2026@@$$';
+        $mail->Username   = 'notification@';
+        $mail->Password   = 'MAPLEAF';
         $mail->SMTPSecure = 'ssl';
         $mail->Port       = 465;
 
-        $mail->setFrom('notification@mapleafcapital.com', 'Mapleaf Capital');
+        $mail->setFrom('notification@', 'Mapleaf Capital');
         $mail->addAddress($item['email'], $item['username']);
         $mail->isHTML(true);
 

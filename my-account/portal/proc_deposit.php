@@ -111,13 +111,13 @@ if ($stmt) {
     // ===================== ADMIN EMAIL NOTIFICATION =====================
     $admin = new PHPMailer();
     $admin->isSMTP();
-    $admin->Host       = 'mail.mapleafcapital.com';
+    $admin->Host       = 'mail.';
     $admin->SMTPAuth   = true;
     $admin->Port       = 465;
     $admin->SMTPSecure = 'ssl';
-    $admin->Username   = 'notification@mapleafcapital.com';
-    $admin->Password   = 'MAPLEAFcapital2026@@$$';
-    $admin->From       = 'notification@mapleafcapital.com';
+    $admin->Username   = 'notification@';
+    $admin->Password   = 'MAPLEAF';
+    $admin->From       = 'notification@';
     $admin->FromName   = 'Mapleaf Capital';
     $admin->isHTML(true);
     $admin->addAddress('francisnwankwo1972@gmail.com', 'Mapleaf Capital Admin');

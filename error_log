@@ -56,7 +56,7 @@
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<francisnwankwo1972@gmail.com>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -64,7 +64,7 @@
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 27 Oct 2026 03:38:36 -0400
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Space <francisnwankwo1972@gmail.com>
-[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: Welcome to Mapleaf Capital
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <74e405810fd729c11a60fa68098a2c2c@mapleafcapital.com>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -181,7 +181,7 @@
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<francisnwankwo1972@gmail.com>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -189,7 +189,7 @@
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 27 Oct 2026 03:38:36 -0400
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Administrator <francisnwankwo1972@gmail.com>
-[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: New Account Registration - Terminal Space testing
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <dee3df8b54a56dc8b97eff341d7a2d09@mapleafcapital.com>
 [27-Oct-2026 03:38:36 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -264,7 +264,7 @@
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<mapleaf231@gmail.com>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -272,7 +272,7 @@
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 27 Oct 2026 04:50:26 -0400
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Mithali <mapleaf231@gmail.com>
-[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: Welcome to Mapleaf Capital
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <c9369b5b6b64c4bb73d9d866b9070d63@mapleafcapital.com>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -389,7 +389,7 @@
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<francisnwankwo1972@gmail.com>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -397,7 +397,7 @@
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 27 Oct 2026 04:50:26 -0400
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Administrator <francisnwankwo1972@gmail.com>
-[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: New Account Registration - Raj Mithali Hemm
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <2d3099dbf71b732fc2bc0bcc428eb06b@mapleafcapital.com>
 [27-Oct-2026 04:50:26 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -467,12 +467,12 @@
 [27-Oct-2026 15:34:11 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [27-Oct-2026 16:29:28 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [27-Oct-2026 16:29:33 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
-[27-Oct-2026 17:11:46 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC4\xAByat ...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[27-Oct-2026 17:11:46 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC4\xAByat ...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
   thrown in /home/mapleafc/public_html/index.php on line 121
-[27-Oct-2026 17:11:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC4\xAByat ...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[27-Oct-2026 17:11:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC4\xAByat ...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
@@ -593,22 +593,22 @@ Stack trace:
 [08-Nov-2026 21:33:27 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [08-Nov-2026 21:33:39 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [08-Nov-2026 21:33:55 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
-[08-Nov-2026 21:51:56 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[08-Nov-2026 21:51:56 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
   thrown in /home/mapleafc/public_html/index.php on line 121
-[08-Nov-2026 21:51:59 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[08-Nov-2026 21:51:59 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
   thrown in /home/mapleafc/public_html/index.php on line 121
-[08-Nov-2026 21:51:59 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[08-Nov-2026 21:51:59 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
   thrown in /home/mapleafc/public_html/index.php on line 121
-[08-Nov-2026 21:52:02 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[08-Nov-2026 21:52:02 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
@@ -616,12 +616,12 @@ Stack trace:
 [08-Nov-2026 22:13:18 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [08-Nov-2026 22:13:18 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [08-Nov-2026 22:13:18 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
-[09-Nov-2026 04:38:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[09-Nov-2026 04:38:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
   thrown in /home/mapleafc/public_html/index.php on line 121
-[09-Nov-2026 04:38:48 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `mapleafc_apital`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
+[09-Nov-2026 04:38:48 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x81\xC3\xB3d\xC5...' for column `map`.`visitors`.`state/region` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
@@ -718,7 +718,7 @@ Stack trace:
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<email@email.com>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -726,7 +726,7 @@ Stack trace:
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 17 Nov 2026 04:10:31 -0500
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: firstname <email@email.com>
-[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: Welcome to Mapleaf Capital
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <3e9f11b65a784d266aa7cf5212142ea7@mapleafcapital.com>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -843,7 +843,7 @@ Stack trace:
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<mapleaf231@gmail.com>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -851,7 +851,7 @@ Stack trace:
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 17 Nov 2026 04:10:31 -0500
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Administrator <mapleaf231@gmail.com>
-[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: New Account Registration - Surename firstname middlename
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <af360658c596ef364dbc0da9ab31f5f0@mapleafcapital.com>
 [17-Nov-2026 04:10:31 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -954,7 +954,7 @@ Stack trace:
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<sunnyline1@live.com>
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -962,7 +962,7 @@ Stack trace:
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Fri, 20 Nov 2026 17:04:38 -0500
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Tilak <sunnyline1@live.com>
-[20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: Welcome to Mapleaf Capital
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <4d37cc7919e897dd50b63e7f029f653e@mapleafcapital.com>
 [20-Nov-2026 17:04:38 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -1079,7 +1079,7 @@ Stack trace:
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<mapleaf231@gmail.com>
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -1087,7 +1087,7 @@ Stack trace:
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Fri, 20 Nov 2026 17:04:39 -0500
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Administrator <mapleaf231@gmail.com>
-[20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: New Account Registration - Kapoor Tilak R
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <023050b8d64e1707e0fe512221416d2e@mapleafcapital.com>
 [20-Nov-2026 17:04:39 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -1177,7 +1177,7 @@ Stack trace:
 [26-Nov-2026 17:06:35 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [26-Nov-2026 19:19:16 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
 [26-Nov-2026 22:06:37 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in /home/mapleafc/public_html/signin.php on line 120
-[27-Nov-2026 08:24:01 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x82aw' for column `mapleafc_apital`.`visitors`.`city` at row 1 in /home/mapleafc/public_html/index.php:121
+[27-Nov-2026 08:24:01 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[22007]: Invalid datetime format: 1366 Incorrect string value: '\xC5\x82aw' for column `map`.`visitors`.`city` at row 1 in /home/mapleafc/public_html/index.php:121
 Stack trace:
 #0 /home/mapleafc/public_html/index.php(121): PDOStatement->execute()
 #1 {main}
@@ -1285,7 +1285,7 @@ Stack trace:
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<nnawuihechibuike121005@gmail.com>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -1293,7 +1293,7 @@ Stack trace:
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 15 Dec 2026 10:24:32 -0500
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Maya <nnawuihechibuike121005@gmail.com>
-[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: Welcome to Mapleaf Capital
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <02203d7fbe2d1827ba912dc938338f35@mapleafcapital.com>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)
@@ -1410,7 +1410,7 @@ Stack trace:
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: TUFQTEVBRmNhcGl0YWwyMDI2QEAkJA==
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 235 Authentication succeeded
-[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@mapleafcapital.com>
+[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: MAIL FROM:<notification@>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 OK
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: RCPT TO:<mapleaf231@gmail.com>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 250 Accepted
@@ -1418,7 +1418,7 @@ Stack trace:
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 2] SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Date: Tue, 15 Dec 2026 10:24:32 -0500
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: To: Administrator <mapleaf231@gmail.com>
-[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@mapleafcapital.com>
+[15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: From: Mapleaf Capital <notification@>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Subject: New Account Registration - Singh Maya Singh
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: Message-ID: <0201793c7754c4c18550530c3ee27bae@mapleafcapital.com>
 [15-Dec-2026 10:24:32 America/New_York] [Mapleaf Capital SMTP level 1] CLIENT -> SERVER: X-Mailer: PHPMailer 5.2.24 (https://github.com/PHPMailer/PHPMailer)

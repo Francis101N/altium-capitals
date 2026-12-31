@@ -6,10 +6,10 @@ ini_set('display_errors', 1);
 date_default_timezone_set('America/New_York');
 
 
-$mysqlUserName      = "mapleafc_apital";
-$mysqlPassword      = "MAPLEAFcapital2026@@$$";
+$mysqlUserName      = "map";
+$mysqlPassword      = "MAPLEAF";
 $mysqlHostName      = "localhost";
-$DbName             = "mapleafc_apital";
+$DbName             = "map";
 $backup_name        = "mybackup.sql";
 $tables             = "registration";
 
