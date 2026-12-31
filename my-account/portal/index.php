@@ -9,53 +9,56 @@ if (!isset($_SESSION['account_user']) || empty($_SESSION['account_user'])) {
   exit;
 }
 
-$que = "select * from registration where username = '" . $_SESSION['account_user'] . "'";
-$res = mysqli_query($conn, $que);
-$row = mysqli_fetch_array($res);
-
-$que2 = "SELECT SUM(amount) AS total_deposit 
-         FROM transactions 
-         WHERE username = '" . $_SESSION['account_user'] . "' AND type = 'Deposit'";
-$res2 = mysqli_query($conn, $que2);
-
-if ($res2) {
-  $row2 = mysqli_fetch_array($res2);
-  $total_deposit = $row2['total_deposit'] ?? 0; // default to 0 if null
-} else {
-  $total_deposit = 0;
-}
-
-$que3 = "SELECT SUM(amount) AS total_withdraw 
-         FROM transactions 
-         WHERE username = '" . $_SESSION['account_user'] . "' AND type = 'Withdraw'";
-$res3 = mysqli_query($conn, $que3);
-$row3 = mysqli_fetch_array($res3);
-$total_withdraw = $row3['total_withdraw'] ?? 0;
-
-
 $username = $_SESSION['account_user'];
 
-// Query to count all pending withdrawals for this user
-$query_ = "SELECT COUNT(*) AS pending_count FROM withdrawal WHERE username = '$username' AND status = 'Pending'";
-$result_ = mysqli_query($conn, $query_);
+// Fetch user profile
+$userStmt = $conn->prepare("SELECT * FROM registration WHERE username = ? LIMIT 1");
+$userStmt->bind_param("s", $username);
+$userStmt->execute();
+$row = $userStmt->get_result()->fetch_assoc() ?: [];
+$userStmt->close();
 
-$pending_count = 0;
-if ($result_) {
-  $row_ = mysqli_fetch_assoc($result_);
-  $pending_count = $row_['pending_count'];
-}
-// Query to count all pending deposits for this user
-$query_ = "SELECT COUNT(*) AS pending_count FROM deposit WHERE username = '$username' AND status = 'Pending'";
-$result_ = mysqli_query($conn, $query_);
+// Total deposits + profits/earnings/ROI/principal returns (case-insensitive)
+$inflowStmt = $conn->prepare("
+  SELECT COALESCE(SUM(amount), 0) AS total_inflow
+  FROM transactions
+  WHERE username = ?
+    AND LOWER(TRIM(type)) IN ('deposit', 'daily_profit', 'profit', 'roi', 'earning', 'principal_return')
+");
+$inflowStmt->bind_param("s", $username);
+$inflowStmt->execute();
+$inflowRow = $inflowStmt->get_result()->fetch_assoc();
+$total_deposit = (float)($inflowRow['total_inflow'] ?? 0);
+$inflowStmt->close();
 
-$pending_counts = 0;
-if ($result_) {
-  $row_ = mysqli_fetch_assoc($result_);
-  $pending_counts = $row_['pending_count'];
-}
+// Total withdrawals
+$withdrawStmt = $conn->prepare("
+  SELECT COALESCE(SUM(amount), 0) AS total_withdraw
+  FROM transactions
+  WHERE username = ?
+    AND LOWER(TRIM(type)) IN ('withdraw', 'withdrawal')
+");
+$withdrawStmt->bind_param("s", $username);
+$withdrawStmt->execute();
+$withdrawRow = $withdrawStmt->get_result()->fetch_assoc();
+$total_withdraw = (float)($withdrawRow['total_withdraw'] ?? 0);
+$withdrawStmt->close();
 
+// Pending withdrawals count
+$pwStmt = $conn->prepare("SELECT COUNT(*) AS pending_count FROM withdrawal WHERE username = ? AND status = 'Pending'");
+$pwStmt->bind_param("s", $username);
+$pwStmt->execute();
+$pending_count = (int)($pwStmt->get_result()->fetch_assoc()['pending_count'] ?? 0);
+$pwStmt->close();
 
+// Pending deposits count
+$pdStmt = $conn->prepare("SELECT COUNT(*) AS pending_count FROM deposit WHERE username = ? AND status = 'Pending'");
+$pdStmt->bind_param("s", $username);
+$pdStmt->execute();
+$pending_counts = (int)($pdStmt->get_result()->fetch_assoc()['pending_count'] ?? 0);
+$pdStmt->close();
 ?>
+
 <!DOCTYPE html>
 
 <!-- =========================================================
@@ -353,6 +356,7 @@ if ($result_) {
             </div>
 
             <!-- Executive Financial Metrics Grid -->
+            <!-- Executive Financial Metrics Grid -->
             <div class="row g-4 mb-5">
 
               <!-- 1. Account Balance Card -->
@@ -360,7 +364,6 @@ if ($result_) {
                 <div class="card border-0 rounded-4 shadow-sm h-100 overflow-hidden relative transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" style="background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0 !important;">
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
 
-                    <!-- Top Row: Icon & Status -->
                     <div class="d-flex align-items-center justify-content-between mb-4">
                       <div class="d-flex align-items-center justify-content-center rounded-3 p-3 shadow-sm" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); width: 48px; height: 48px;">
                         <i class="bx bx-wallet-alt text-white fs-4"></i>
@@ -370,11 +373,10 @@ if ($result_) {
                       </span>
                     </div>
 
-                    <!-- Metric Details -->
                     <div>
                       <span class="d-block text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Account Balance</span>
                       <h3 class="fw-extrabold text-dark mb-2 text-truncate tracking-tight" style="font-size: 1.65rem;">
-                        <?php echo '$' . number_format($row['account_balance'] ?? 0, 2); ?>
+                        <?php echo '$' . number_format((float)($row['account_balance'] ?? 0), 2); ?>
                       </h3>
                       <div class="d-flex align-items-center text-success small font-mono fw-bold">
                         <i class="bx bx-trending-up me-1"></i>
@@ -386,12 +388,11 @@ if ($result_) {
                 </div>
               </div>
 
-              <!-- 2. Total Deposit Card -->
+              <!-- 2. Total Deposit & Profits Card -->
               <div class="col-12 col-sm-6 col-xl-3">
                 <div class="card border-0 rounded-4 shadow-sm h-100 overflow-hidden relative transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" style="background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0 !important;">
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
 
-                    <!-- Top Row: Icon & Status -->
                     <div class="d-flex align-items-center justify-content-between mb-4">
                       <div class="d-flex align-items-center justify-content-center rounded-3 p-3 shadow-sm" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%); width: 48px; height: 48px;">
                         <i class="bx bx-down-arrow-circle text-white fs-4"></i>
@@ -401,15 +402,14 @@ if ($result_) {
                       </span>
                     </div>
 
-                    <!-- Metric Details -->
                     <div>
-                      <span class="d-block text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Total Deposit</span>
+                      <span class="d-block text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Total Deposit &amp; Profits</span>
                       <h3 class="fw-extrabold text-dark mb-2 text-truncate tracking-tight" style="font-size: 1.65rem;">
-                        <?php echo '$' . number_format($total_deposit ?? 0, 2); ?>
+                        <?php echo '$' . number_format($total_deposit, 2); ?>
                       </h3>
                       <div class="d-flex align-items-center text-primary small font-mono fw-bold">
                         <i class="bx bx-shield-check me-1"></i>
-                        <span class="text-muted fw-semibold">100% Guaranteed Principal</span>
+                        <span class="text-muted fw-semibold">Deposits + Daily ROI</span>
                       </div>
                     </div>
 
@@ -422,7 +422,6 @@ if ($result_) {
                 <div class="card border-0 rounded-4 shadow-sm h-100 overflow-hidden relative transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" style="background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0 !important;">
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
 
-                    <!-- Top Row: Icon & Status -->
                     <div class="d-flex align-items-center justify-content-between mb-4">
                       <div class="d-flex align-items-center justify-content-center rounded-3 p-3 shadow-sm" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); width: 48px; height: 48px;">
                         <i class="bx bx-up-arrow-circle text-white fs-4"></i>
@@ -432,11 +431,10 @@ if ($result_) {
                       </span>
                     </div>
 
-                    <!-- Metric Details -->
                     <div>
                       <span class="d-block text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Total Withdrawal</span>
                       <h3 class="fw-extrabold text-dark mb-2 text-truncate tracking-tight" style="font-size: 1.65rem;">
-                        <?php echo '$' . number_format($total_withdraw ?? 0, 2); ?>
+                        <?php echo '$' . number_format($total_withdraw, 2); ?>
                       </h3>
                       <div class="d-flex align-items-center text-muted small font-mono fw-semibold">
                         <i class="bx bx-time-five me-1"></i>
@@ -453,10 +451,8 @@ if ($result_) {
                 <div class="card border-0 rounded-4 shadow-sm h-100 overflow-hidden relative transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" style="background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%); border: 1px solid #fde68a !important;">
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
 
-                    <!-- Top Row: SVG Icon & Status Badge -->
                     <div class="d-flex align-items-center justify-content-between mb-4">
                       <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); width: 48px; height: 48px;">
-                        <!-- Clock / Pending SVG Icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
                           <circle cx="12" cy="12" r="10"></circle>
                           <polyline points="12 6 12 12 16 14"></polyline>
@@ -467,14 +463,12 @@ if ($result_) {
                       </span>
                     </div>
 
-                    <!-- Metric Details -->
                     <div>
                       <span class="d-block text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Pending Withdrawals</span>
                       <h3 class="fw-extrabold text-warning mb-2 text-truncate tracking-tight" style="font-size: 1.65rem;">
-                        <?php echo htmlspecialchars($pending_count ?? 0, ENT_QUOTES, 'UTF-8'); ?>
+                        <?php echo htmlspecialchars((string)$pending_count, ENT_QUOTES, 'UTF-8'); ?>
                       </h3>
                       <div class="d-flex align-items-center text-warning small font-mono fw-bold">
-                        <!-- Animated Refresh SVG Icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1 animate-spin">
                           <path d="M21.5 2v6h-6"></path>
                           <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
@@ -492,10 +486,8 @@ if ($result_) {
                 <div class="card border-0 rounded-4 shadow-sm h-100 overflow-hidden relative transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" style="background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%); border: 1px solid #fde68a !important;">
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
 
-                    <!-- Top Row: SVG Icon & Status Badge -->
                     <div class="d-flex align-items-center justify-content-between mb-4">
                       <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); width: 48px; height: 48px;">
-                        <!-- Wallet / Deposit SVG Icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
                           <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"></path>
                           <path d="M4 6v12c0 1.1.9 2 2 2h14v-4"></path>
@@ -507,14 +499,12 @@ if ($result_) {
                       </span>
                     </div>
 
-                    <!-- Metric Details -->
                     <div>
                       <span class="d-block text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Pending Deposits</span>
                       <h3 class="fw-extrabold text-warning mb-2 text-truncate tracking-tight" style="font-size: 1.65rem;">
-                        <?php echo htmlspecialchars($pending_counts ?? 0, ENT_QUOTES, 'UTF-8'); ?>
+                        <?php echo htmlspecialchars((string)$pending_counts, ENT_QUOTES, 'UTF-8'); ?>
                       </h3>
                       <div class="d-flex align-items-center text-warning small font-mono fw-bold">
-                        <!-- Animated Refresh SVG Icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1 animate-spin">
                           <path d="M21.5 2v6h-6"></path>
                           <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
@@ -528,6 +518,7 @@ if ($result_) {
               </div>
 
             </div>
+
             <div class="row">
               <!-- Order Statistics -->
               <div class="col-md-6 col-lg-4 col-xl-4 order-0 mb-4">
@@ -662,8 +653,8 @@ if ($result_) {
               </div>
 
               <!-- Card Body -->
-              <div class="card-body p-4">
-                <div class="list-group list-group-flush">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="list-group list-group-flush flex-grow-1">
                   <?php
                   $account_id_clean = mysqli_real_escape_string($conn, $row['account_id']);
 
@@ -677,32 +668,43 @@ if ($result_) {
                   if ($result_t && mysqli_num_rows($result_t) > 0) {
                     while ($row_t = mysqli_fetch_assoc($result_t)) {
 
-                      // Determine transaction type
-                      $is_deposit = strtolower(trim($row_t['type'])) === 'deposit';
+                      $tx_type = strtolower(trim($row_t['type'] ?? ''));
 
-                      // Transaction badge colors
-                      $type_badge = $is_deposit
-                        ? "<span class='badge rounded-pill fw-bold px-2 py-1 text-uppercase' style='font-size:0.65rem; background-color:#d1fae5; color:#047857;'>Deposit</span>"
-                        : "<span class='badge rounded-pill fw-bold px-2 py-1 text-uppercase' style='font-size:0.65rem; background-color:#fee2e2; color:#dc2626;'>Withdraw</span>";
+                      $is_profit           = in_array($tx_type, ['daily_profit', 'profit', 'roi'], true);
+                      $is_deposit          = in_array($tx_type, ['deposit', 'principal_return'], true);
+                      $is_deposit_reversal = $tx_type === 'deposit_reversal';
 
-                      // Transaction amount styling
-                      $amount_prefix = $is_deposit ? '+' : '-';
-                      $amount_color = $is_deposit ? '#198754' : '#dc2626';
+                      if ($is_profit) {
+                        $type_badge       = "<span class='badge rounded-pill fw-bold px-2 py-1 text-uppercase' style='font-size:0.65rem; background-color:#d1fae5; color:#047857;'>Profit</span>";
+                        $amount_prefix    = '+';
+                        $amount_color     = '#198754';
+                        $icon_bg_color    = 'background-color:#d1fae5; color:#047857;';
+                        $transaction_icon = 'bx-trending-up';
+                      } elseif ($is_deposit) {
+                        $badge_label      = $tx_type === 'principal_return' ? 'Principal' : 'Deposit';
+                        $type_badge       = "<span class='badge rounded-pill fw-bold px-2 py-1 text-uppercase' style='font-size:0.65rem; background-color:#d1fae5; color:#047857;'>" . htmlspecialchars($badge_label, ENT_QUOTES, 'UTF-8') . "</span>";
+                        $amount_prefix    = '+';
+                        $amount_color     = '#198754';
+                        $icon_bg_color    = 'background-color:#d1fae5; color:#047857;';
+                        $transaction_icon = 'bx-down-arrow-alt';
+                      } elseif ($is_deposit_reversal) {
+                        $type_badge       = "<span class='badge rounded-pill fw-bold px-2 py-1 text-uppercase' style='font-size:0.65rem; background-color:#fef3c7; color:#b45309;'>Reversal</span>";
+                        $amount_prefix    = '-';
+                        $amount_color     = '#b45309';
+                        $icon_bg_color    = 'background-color:#fef3c7; color:#b45309;';
+                        $transaction_icon = 'bx-undo';
+                      } else {
+                        $type_badge       = "<span class='badge rounded-pill fw-bold px-2 py-1 text-uppercase' style='font-size:0.65rem; background-color:#fee2e2; color:#dc2626;'>Withdraw</span>";
+                        $amount_prefix    = '-';
+                        $amount_color     = '#dc2626';
+                        $icon_bg_color    = 'background-color:#fee2e2; color:#dc2626;';
+                        $transaction_icon = 'bx-up-arrow-alt';
+                      }
 
-                      // Icon styling
-                      $icon_bg_color = $is_deposit
-                        ? 'background-color:#d1fae5; color:#047857;'
-                        : 'background-color:#fee2e2; color:#dc2626;';
-
-                      // Transaction icon
-                      $transaction_icon = $is_deposit
-                        ? 'bx-down-arrow-alt'
-                        : 'bx-up-arrow-alt';
-
-                      // Safely format transaction details
-                      $currency = htmlspecialchars($row_t['currency'] ?? '', ENT_QUOTES, 'UTF-8');
+                      // Safely format transaction details in uppercase
+                      $currency    = htmlspecialchars(strtoupper(trim($row_t['currency'] ?? 'USD')), ENT_QUOTES, 'UTF-8');
                       $description = htmlspecialchars($row_t['description'] ?? '', ENT_QUOTES, 'UTF-8');
-                      $amount = number_format((float)($row_t['amount'] ?? 0), 2);
+                      $amount      = number_format(abs((float)($row_t['amount'] ?? 0)), 2);
 
                       $timestamp = !empty($row_t['created_at'])
                         ? strtotime($row_t['created_at'])
@@ -758,11 +760,18 @@ if ($result_) {
                   }
                   ?>
                 </div>
+
+                <!-- View All Link -->
+                <div class="pt-3 mt-2 text-center">
+                  <a href="transactions_history" class="btn btn-outline-dark btn-sm rounded-pill px-4 fw-semibold d-inline-flex align-items-center gap-1">
+                    <span>View All Transactions</span>
+                    <i class="bx bx-right-arrow-alt fs-5"></i>
+                  </a>
+                </div>
               </div>
 
             </div>
           </div>
-
 
           <!-- Footer -->
           <br><br>

@@ -9,27 +9,27 @@ if (!isset($_SESSION['account_user']) || empty($_SESSION['account_user'])) {
   exit;
 }
 
-
-$que = "select * from registration where username = '" . $_SESSION['account_user'] . "'";
-$res = mysqli_query($conn, $que);
-$row = mysqli_fetch_array($res);
-
-
 $username = $_SESSION['account_user'] ?? ''; // logged-in user
 
+$userStmt = $conn->prepare("SELECT * FROM registration WHERE username = ? LIMIT 1");
+$userStmt->bind_param("s", $username);
+$userStmt->execute();
+$userRow = $userStmt->get_result()->fetch_assoc() ?: [];
+$userStmt->close();
+
 // Default filters
-$from = $_GET['from'] ?? '';
-$to = $_GET['to'] ?? '';
+$from     = $_GET['from'] ?? '';
+$to       = $_GET['to'] ?? '';
 $currency = $_GET['currency'] ?? 'All eCurrencies';
 
 // Base query
-$query = "SELECT type, currency, amount, description, created_at 
-          FROM transactions 
+$query = "SELECT type, currency, amount, description, created_at
+          FROM transactions
           WHERE username = ?";
 
 // Apply date filter
 $params = [$username];
-$types = "s";
+$types  = "s";
 
 if (!empty($from)) {
   $query .= " AND created_at >= ?";
@@ -42,37 +42,27 @@ if (!empty($to)) {
   $types .= "s";
 }
 
-// Apply currency filter
-if ($currency && $currency != 'All eCurrencies') {
-  $query .= " AND currency = ?";
+// Apply currency filter (case-insensitive to match legacy rows)
+if ($currency && $currency !== 'All eCurrencies') {
+  $query .= " AND UPPER(TRIM(currency)) = UPPER(TRIM(?))";
   $params[] = $currency;
   $types .= "s";
 }
 
-$query .= " ORDER BY created_at DESC";
+$query .= " ORDER BY id DESC";
 
 // Prepare statement
 $stmt = $conn->prepare($query);
 $stmt->bind_param($types, ...$params);
 $stmt->execute();
 $result = $stmt->get_result();
-$total = 0;
 
+$cumulativeTotal = 0.0;
+$passportPath    = htmlspecialchars($userRow['passport'] ?? '', ENT_QUOTES, 'UTF-8');
+$fullnameSafe    = htmlspecialchars($_SESSION['fullname'] ?? ($userRow['fullname'] ?? $username), ENT_QUOTES, 'UTF-8');
+$usernameSafe    = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-
-<!-- =========================================================
-* Sneat - Bootstrap 5 HTML Admin Template - Pro | v1.0.0
-==============================================================
-
-* Product Page: https://themeselection.com/products/sneat-bootstrap-html-admin-template/
-* Created by: ThemeSelection
-* License: You must have a valid license purchased in order to legally use the theme for your project.
-* Copyright ThemeSelection (https://themeselection.com)
-
-=========================================================
- -->
-<!-- beautify ignore:start -->
 <html
   lang="en"
   class="light-style layout-menu-fixed"
@@ -80,8 +70,6 @@ $total = 0;
   data-theme="theme-default"
   data-assets-path="../assets/"
   data-template="vertical-menu-template-free">
-
-</html>
 
 <head>
   <meta charset="utf-8" />
@@ -105,7 +93,7 @@ $total = 0;
     href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
     rel="stylesheet" />
 
-  <!-- Icons. Uncomment required icon fonts -->
+  <!-- Icons -->
   <link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css" />
 
   <!-- Core CSS -->
@@ -115,21 +103,12 @@ $total = 0;
 
   <!-- Vendors CSS -->
   <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
-
   <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-
-  <!-- Page CSS -->
 
   <!-- Helpers -->
   <script src="../assets/vendor/js/helpers.js"></script>
-
   <script src="../assets/js/config.js"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 </head>
 <style>
   body {
@@ -186,7 +165,6 @@ $total = 0;
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
       <!-- Menu -->
-
       <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
         <div class="app-brand demo">
           <a href="index.html" class="app-brand-link">
@@ -203,14 +181,13 @@ $total = 0;
         <div class="menu-inner-shadow"></div>
 
         <ul class="menu-inner py-1">
-          <!-- Dashboard -->
           <li class="menu-item mt-2">
             <a href="https://mapleafcapital.com/" class="menu-link">
               <i class="menu-icon tf-icons bx bx-home-circle"></i>
               <div data-i18n="Homepage">Home Page</div>
             </a>
           </li>
-          <li class="menu-item ">
+          <li class="menu-item">
             <a href="index" class="menu-link">
               <i class="menu-icon tf-icons bx bx-grid-alt"></i>
               <div data-i18n="Analytics">Dashboard</div>
@@ -263,10 +240,7 @@ $total = 0;
           <!-- Misc -->
           <li class="menu-header small text-uppercase"><span class="menu-header-text">Misc</span></li>
           <li class="menu-item">
-            <a
-              href="customer-care"
-              target="#"
-              class="menu-link">
+            <a href="customer-care" target="#" class="menu-link">
               <i class="menu-icon tf-icons bx bx-support"></i>
               <div data-i18n="Support">Customer Care</div>
             </a>
@@ -278,7 +252,6 @@ $total = 0;
       <!-- Layout container -->
       <div class="layout-page">
         <!-- Navbar -->
-
         <nav
           class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
           id="layout-navbar">
@@ -289,7 +262,6 @@ $total = 0;
           </div>
 
           <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-            <!-- Search -->
             <div class="navbar-nav align-items-center">
               <div class="nav-item d-flex align-items-center">
                 <i class="bx bx-search fs-4 lh-0"></i>
@@ -300,16 +272,12 @@ $total = 0;
                   aria-label="Search..." />
               </div>
             </div>
-            <!-- /Search -->
 
             <ul class="navbar-nav flex-row align-items-center ms-auto">
-              <!-- Place this tag where you want the button to render. -->
-
-              <!-- User -->
               <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                   <div class="avatar avatar-online">
-                    <img src="../../<?php echo htmlspecialchars($row['passport'], ENT_QUOTES, 'UTF-8'); ?>" alt class="rounded-circle" />
+                    <img src="../../<?php echo $passportPath; ?>" alt class="rounded-circle" />
                   </div>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
@@ -318,12 +286,12 @@ $total = 0;
                       <div class="d-flex">
                         <div class="flex-shrink-0 me-3">
                           <div class="avatar avatar-online">
-                            <img src="../../<?php echo htmlspecialchars($row['passport'], ENT_QUOTES, 'UTF-8'); ?>" alt class="rounded-circle" />
+                            <img src="../../<?php echo $passportPath; ?>" alt class="rounded-circle" />
                           </div>
                         </div>
                         <div class="flex-grow-1">
-                          <span class="fw-semibold d-block"><?php echo $_SESSION['fullname']; ?></span>
-                          <small class="text-muted"><?php echo $_SESSION['account_user']; ?></small>
+                          <span class="fw-semibold d-block"><?php echo $fullnameSafe; ?></span>
+                          <small class="text-muted"><?php echo $usernameSafe; ?></small>
                         </div>
                       </div>
                     </a>
@@ -356,16 +324,13 @@ $total = 0;
                   </li>
                 </ul>
               </li>
-              <!--/ User -->
             </ul>
           </div>
         </nav>
-
         <!-- / Navbar -->
 
         <!-- Content wrapper -->
         <div class="content-wrapper">
-          <!-- Content -->
           <div class="container py-4">
 
             <!-- Main Card Wrapper -->
@@ -389,26 +354,37 @@ $total = 0;
                   <!-- From Date -->
                   <div class="col-md-3 col-6">
                     <label for="fromDate" class="form-label fw-bold text-secondary small uppercase tracking-wider">From</label>
-                    <input type="date" id="fromDate" name="from" class="form-control fw-semibold" value="<?= htmlspecialchars($from ?? '') ?>">
+                    <input type="date" id="fromDate" name="from" class="form-control fw-semibold" value="<?= htmlspecialchars($from, ENT_QUOTES, 'UTF-8') ?>">
                   </div>
 
                   <!-- To Date -->
                   <div class="col-md-3 col-6">
                     <label for="toDate" class="form-label fw-bold text-secondary small uppercase tracking-wider">To</label>
-                    <input type="date" id="toDate" name="to" class="form-control fw-semibold" value="<?= htmlspecialchars($to ?? '') ?>">
+                    <input type="date" id="toDate" name="to" class="form-control fw-semibold" value="<?= htmlspecialchars($to, ENT_QUOTES, 'UTF-8') ?>">
                   </div>
 
                   <!-- Currency Selector -->
                   <div class="col-md-3 col-6">
                     <label for="currency" class="form-label fw-bold text-secondary small uppercase tracking-wider">Currency</label>
                     <select id="currency" name="currency" class="form-select fw-semibold text-dark font-mono">
-                      <option value="All eCurrencies" <?= ($currency ?? '') == 'All eCurrencies' ? 'selected' : '' ?>>All eCurrencies</option>
-                      <option value="Bitcoin" <?= ($currency ?? '') == 'Bitcoin' ? 'selected' : '' ?>>Bitcoin (BTC)</option>
-                      <option value="Ethereum" <?= ($currency ?? '') == 'Ethereum' ? 'selected' : '' ?>>Ethereum (ETH)</option>
-                      <option value="USDT (TRC20)" <?= ($currency ?? '') == 'USDT (TRC20)' ? 'selected' : '' ?>>USDT (TRC20)</option>
-                      <option value="USDC (ERC20)" <?= ($currency ?? '') == 'USDC (ERC20)' ? 'selected' : '' ?>>USDC (ERC20)</option>
-                      <option value="USDT (ERC20)" <?= ($currency ?? '') == 'USDT (ERC20)' ? 'selected' : '' ?>>USDT (ERC20)</option>
-                      <option value="Tron" <?= ($currency ?? '') == 'Tron' ? 'selected' : '' ?>>Tron (TRX)</option>
+                      <?php
+                      $currencyOptions = [
+                        'All eCurrencies' => 'All eCurrencies',
+                        'USD'             => 'USD',
+                        'Bitcoin'         => 'Bitcoin (BTC)',
+                        'Ethereum'        => 'Ethereum (ETH)',
+                        'USDT (TRC20)'    => 'USDT (TRC20)',
+                        'USDC (ERC20)'    => 'USDC (ERC20)',
+                        'USDT (ERC20)'    => 'USDT (ERC20)',
+                        'Tron'            => 'Tron (TRX)',
+                      ];
+                      foreach ($currencyOptions as $val => $label):
+                        $selected = strcasecmp(trim($currency), $val) === 0 ? 'selected' : '';
+                      ?>
+                        <option value="<?= htmlspecialchars($val, ENT_QUOTES, 'UTF-8') ?>" <?= $selected ?>>
+                          <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                      <?php endforeach; ?>
                     </select>
                   </div>
 
@@ -435,20 +411,56 @@ $total = 0;
                     </thead>
                     <tbody>
                       <?php if (isset($result) && $result->num_rows > 0): ?>
-                        <?php while ($row = $result->fetch_assoc()):
-                          $total += $row['amount'];
-                          $typeClass = (strtolower($row['type']) == 'deposit' || strtolower($row['type']) == 'earning') ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger';
+                        <?php while ($tx = $result->fetch_assoc()):
+                          $txType      = strtolower(trim($tx['type'] ?? ''));
+                          $rawAmount   = abs((float)($tx['amount'] ?? 0));
+                          $currencyStr = htmlspecialchars(strtoupper(trim($tx['currency'] ?? 'USD')), ENT_QUOTES, 'UTF-8');
+                          $descStr     = htmlspecialchars($tx['description'] ?? '', ENT_QUOTES, 'UTF-8');
+
+                          $cumulativeTotal += $rawAmount;
+
+                          if (in_array($txType, ['daily_profit', 'profit', 'roi', 'earning'], true)) {
+                            $badgeLabel   = 'Profit';
+                            $badgeStyle   = 'background-color:#d1fae5; color:#047857;';
+                            $amountPrefix = '+';
+                            $amountColor  = '#198754';
+                          } elseif ($txType === 'principal_return') {
+                            $badgeLabel   = 'Principal';
+                            $badgeStyle   = 'background-color:#d1fae5; color:#047857;';
+                            $amountPrefix = '+';
+                            $amountColor  = '#198754';
+                          } elseif ($txType === 'deposit') {
+                            $badgeLabel   = 'Deposit';
+                            $badgeStyle   = 'background-color:#d1fae5; color:#047857;';
+                            $amountPrefix = '+';
+                            $amountColor  = '#198754';
+                          } elseif ($txType === 'deposit_reversal') {
+                            $badgeLabel   = 'Reversal';
+                            $badgeStyle   = 'background-color:#fef3c7; color:#b45309;';
+                            $amountPrefix = '-';
+                            $amountColor  = '#b45309';
+                          } else {
+                            $badgeLabel   = 'Withdraw';
+                            $badgeStyle   = 'background-color:#fee2e2; color:#dc2626;';
+                            $amountPrefix = '-';
+                            $amountColor  = '#dc2626';
+                          }
+
+                          $ts = !empty($tx['created_at']) ? strtotime($tx['created_at']) : false;
+                          $dateStr = $ts ? date('d M Y, H:i', $ts) : 'Date unavailable';
                         ?>
                           <tr>
                             <td>
-                              <span class="badge <?= $typeClass ?> fw-bold px-3 py-1.5 rounded-pill text-uppercase">
-                                <?= htmlspecialchars($row['type']) ?>
+                              <span class="badge rounded-pill fw-bold px-3 py-1.5 text-uppercase" style="<?= $badgeStyle ?>">
+                                <?= htmlspecialchars($badgeLabel, ENT_QUOTES, 'UTF-8') ?>
                               </span>
                             </td>
-                            <td class="fw-bold text-dark"><?= htmlspecialchars($row['currency']) ?></td>
-                            <td class="fw-bold text-dark">$<?= number_format((float)$row['amount'], 2) ?></td>
-                            <td class="small text-muted"><?= htmlspecialchars($row['description']) ?></td>
-                            <td class="small font-mono text-secondary"><?= date('d M Y, H:i', strtotime($row['created_at'])) ?></td>
+                            <td class="fw-bold text-dark font-mono"><?= $currencyStr ?></td>
+                            <td class="fw-bold font-mono" style="color: <?= $amountColor ?>;">
+                              <?= $amountPrefix ?>$<?= number_format($rawAmount, 2) ?>
+                            </td>
+                            <td class="small text-muted"><?= $descStr ?></td>
+                            <td class="small font-mono text-secondary"><?= $dateStr ?></td>
                           </tr>
                         <?php endwhile; ?>
                       <?php else: ?>
@@ -462,11 +474,13 @@ $total = 0;
                   </table>
                 </div>
 
-                <!-- Total Calculation Box -->
+                <!-- Filtered Cumulative Total Box -->
                 <div class="d-flex justify-content-end mt-4">
                   <div class="px-4 py-3 bg-light rounded-3 border text-end">
                     <span class="d-block text-uppercase text-muted fw-bold small" style="font-size: 0.75rem;">Filtered Cumulative Total</span>
-                    <span class="fs-4 fw-extrabold text-primary">$<?= number_format($total ?? 0, 2) ?></span>
+                    <span class="fs-4 fw-extrabold text-primary">
+                      $<?= number_format($cumulativeTotal, 2) ?>
+                    </span>
                   </div>
                 </div>
 
@@ -475,7 +489,6 @@ $total = 0;
 
           </div>
         </div>
-
 
         <!-- Footer -->
         <br><br>
@@ -491,74 +504,22 @@ $total = 0;
           </div><br>
         </footer>
 
-        <!-- / Footer -->
-
-        <script>
-          const ctx = document.getElementById('incomeExpenseChart').getContext('2d');
-          const incomeExpenseChart = new Chart(ctx, {
-            type: 'pie',
-            data: {
-              labels: ['Income', 'Expenses'],
-              datasets: [{
-                label: 'Amount in USD',
-                data: [750, 500], // You can dynamically set these values
-                backgroundColor: ['#28a745', '#dc3545'],
-                borderColor: ['#fff', '#fff'],
-                borderWidth: 2
-              }]
-            },
-            options: {
-              responsive: true,
-              plugins: {
-                legend: {
-                  position: 'bottom'
-                },
-                tooltip: {
-                  callbacks: {
-                    label: function(context) {
-                      const label = context.label || '';
-                      const value = context.parsed || 0;
-                      return `${label}: $${value.toLocaleString()}`;
-                    }
-                  }
-                }
-              }
-            }
-          });
-        </script>
-
         <div class="content-backdrop fade"></div>
       </div>
-      <!-- Content wrapper -->
     </div>
-    <!-- / Layout page -->
-  </div>
 
-  <!-- Overlay -->
-  <div class="layout-overlay layout-menu-toggle"></div>
+    <div class="layout-overlay layout-menu-toggle"></div>
   </div>
-  <!-- / Layout wrapper -->
 
   <!-- Core JS -->
-  <!-- build:js assets/vendor/js/core.js -->
   <script src="../assets/vendor/libs/jquery/jquery.js"></script>
   <script src="../assets/vendor/libs/popper/popper.js"></script>
   <script src="../assets/vendor/js/bootstrap.js"></script>
   <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
-
   <script src="../assets/vendor/js/menu.js"></script>
-  <!-- endbuild -->
-
-  <!-- Vendors JS -->
   <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
-
-  <!-- Main JS -->
   <script src="../assets/js/main.js"></script>
-
-  <!-- Page JS -->
   <script src="../assets/js/dashboards-analytics.js"></script>
-
-  <!-- Place this tag in your head or just before your close body tag. -->
   <script async defer src="https://buttons.github.io/buttons.js"></script>
 </body>
 
